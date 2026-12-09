@@ -19,6 +19,7 @@ import {
   SuperLetterChallengeIntroScreen,
 } from './components/SuperLetterChallengeScreens';
 import { getKokoAudioPath, getQuestionAudioPath, useKokoAudio } from './audio/kokoAudio';
+import { useChildNavigationLock } from '@/components/navigation/ChildNavigationLock';
 
 const queryClient = new QueryClient();
 
@@ -654,8 +655,13 @@ interface GameAppProps {
 
 function GameApp(props: GameAppProps) {
   const { childId, supabaseProgress, onLevelComplete } = props;
+  const { markCompleted } = useChildNavigationLock();
   const [screen, setScreen] = useState<Screen>('welcome');
   const [speechEnabled, setSpeechEnabled] = useState(true);
+
+  useEffect(() => {
+    if (screen.endsWith('-completion') || screen === 'completion') markCompleted();
+  }, [markCompleted, screen]);
 
   // Initialize level completion from Supabase progress
   const [level1Complete, setLevel1Complete] = useState(() => {

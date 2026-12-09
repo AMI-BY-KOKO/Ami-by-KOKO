@@ -5,6 +5,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { StoryPage } from "./StoryPage";
 import { StoryCompletion } from "./StoryCompletion";
+import { useChildNavigationLock } from "@/components/navigation/ChildNavigationLock";
 import type { Story } from "@/types/stories";
 
 interface StoryReaderProps {
@@ -21,6 +22,7 @@ export function StoryReader({
   story,
   initialPageNumber = 1,
 }: StoryReaderProps) {
+  const { markCompleted } = useChildNavigationLock();
   const [currentPageNumber, setCurrentPageNumber] = useState(initialPageNumber);
   const [isComplete, setIsComplete] = useState(false);
   const audioElementRef = useRef<HTMLAudioElement | null>(null);
@@ -37,6 +39,10 @@ export function StoryReader({
       setIsComplete(true);
     }
   }, [isLastPage, isComplete]);
+
+  useEffect(() => {
+    if (isComplete) markCompleted();
+  }, [isComplete, markCompleted]);
 
   // Stop audio when page changes
   useEffect(() => {

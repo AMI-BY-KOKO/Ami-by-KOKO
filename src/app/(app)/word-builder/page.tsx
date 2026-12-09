@@ -15,10 +15,12 @@ import LanguageSelector from "@/components/wordBuilder/LanguageSelector";
 import WordBuilderHome from "@/components/wordBuilder/WordBuilderHome";
 import WordBuilderGame from "@/components/wordBuilder/WordBuilderGame";
 import DailyWordChallenge from "@/components/wordBuilder/DailyWordChallenge";
+import { useChildNavigationLock } from "@/components/navigation/ChildNavigationLock";
 
 type GameView = "language-select" | "home" | "game" | "daily-word" | "level-complete";
 
 export default function WordBuilderPage() {
+  const { markCompleted } = useChildNavigationLock();
   const { activeChild } = useChild();
   const {
     selectedLanguage,
@@ -91,6 +93,7 @@ export default function WordBuilderPage() {
   };
 
   const handleLevelComplete = () => {
+    markCompleted();
     setCurrentView("level-complete");
   };
 
@@ -187,6 +190,7 @@ export default function WordBuilderPage() {
           getWord={getDailyWord}
           onComplete={() => {
             completeDailyWord();
+            markCompleted();
             handleBackToHome();
           }}
           onCancel={handleBackToHome}

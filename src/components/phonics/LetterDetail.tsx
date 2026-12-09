@@ -17,6 +17,7 @@ import { useProgress } from "@/hooks/useProgress";
 import { useChild } from "@/hooks/useChild";
 import { useAccess } from "@/hooks/useAccess";
 import { useCertificates } from "@/hooks/useCertificates";
+import { useChildNavigationLock } from "@/components/navigation/ChildNavigationLock";
 import { CERTIFICATE_CONFIGS } from "@/types";
 import type { Language, LetterConfig, CertificateType } from "@/types";
 
@@ -30,6 +31,7 @@ type CheckState = "idle" | "correct" | "incorrect";
 
 export default function LetterDetail({ letter, language, letterData }: LetterDetailProps) {
   const router = useRouter();
+  const { markCompleted } = useChildNavigationLock();
   const { activeChild } = useChild();
   const { progress, recordHeard, recordCorrect, recordTraced, newMilestone, clearMilestone } = useProgress(
     activeChild?.id ?? null,
@@ -94,6 +96,7 @@ export default function LetterDetail({ letter, language, letterData }: LetterDet
     setCheckState("correct");
     fireConfetti(); // 🎉 celebrate correct answer
     await recordCorrect(letter);
+    markCompleted();
     // Auto-navigate after 1.2s — but only if no milestone cert fires.
     // If a cert fires, the useEffect sets milestoneShowing.current = true
     // and the cert's onClose handles navigation instead.

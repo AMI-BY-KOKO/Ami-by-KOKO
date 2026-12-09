@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import type { UserRole } from "@/types";
+import { useChildNavigationLock } from "@/components/navigation/ChildNavigationLock";
 
 const PARENT_NAV = [
   { href: "/home",             emoji: "🏠", label: "Home"     },
@@ -21,14 +22,23 @@ const SCHOOL_NAV = [
   { href: "/settings",                   emoji: "👤", label: "Me"         },
 ];
 
+const LOCKED_NAV = [
+  { href: "/home", emoji: "🏠", label: "Home" },
+  { href: "/literacy", emoji: "🔤", label: "Literacy" },
+  { href: "/numeracy", emoji: "🔢", label: "Numbers" },
+  { href: "/world", emoji: "🌍", label: "My World" },
+  { href: "/games", emoji: "🎮", label: "Games" },
+];
+
 interface BottomNavProps {
   role?: UserRole;
 }
 
 export default function BottomNav({ role }: BottomNavProps) {
   const pathname = usePathname();
+  const { locked } = useChildNavigationLock();
   const isSchoolAdmin = role === "school_admin";
-  const items = isSchoolAdmin ? SCHOOL_NAV : PARENT_NAV;
+  const items = locked ? LOCKED_NAV : isSchoolAdmin ? SCHOOL_NAV : PARENT_NAV;
 
   function isActive(href: string): boolean {
     if (href === "/home") return pathname === "/home";

@@ -11,6 +11,7 @@ import { awardCertificate } from "@/lib/awardCertificate";
 import { CERTIFICATE_CONFIGS } from "@/types";
 import { useChild } from "@/hooks/useChild";
 import { useProgress } from "@/hooks/useProgress";
+import { useChildNavigationLock } from "@/components/navigation/ChildNavigationLock";
 
 const TOTAL_WORLD_ITEMS = Object.keys(WORLD_ITEMS).length; // 24
 
@@ -18,6 +19,7 @@ interface Props { params: Promise<{ category: string; item: string }> }
 
 export default function WorldItemPage({ params }: Props) {
   const { category, item: itemKey } = use(params);
+  const { markCompleted } = useChildNavigationLock();
   const item = WORLD_ITEMS[itemKey];
   const cat = WORLD_CATEGORIES.find(c => c.key === category);
   if (!item || !cat) notFound();
@@ -86,6 +88,7 @@ export default function WorldItemPage({ params }: Props) {
         {!known ? (
           <button onClick={async () => {
             setKnown(true);
+            markCompleted();
             if (activeChild?.id) {
               await fetch("/api/progress", {
                 method: "POST",

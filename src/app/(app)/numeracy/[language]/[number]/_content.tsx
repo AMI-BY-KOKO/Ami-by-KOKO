@@ -18,6 +18,7 @@ import { CERTIFICATE_CONFIGS } from "@/types";
 import { useChild } from "@/hooks/useChild";
 import { useAccess } from "@/hooks/useAccess";
 import { useProgress } from "@/hooks/useProgress";
+import { useChildNavigationLock } from "@/components/navigation/ChildNavigationLock";
 
 const NUMBERS = Object.keys(NUMBER_DATA);
 
@@ -25,6 +26,7 @@ type CheckState = "idle" | "correct" | "incorrect";
 
 export default function NumberDetailContent({ language, number }: { language: string; number: string }) {
   const router = useRouter();
+  const { markCompleted } = useChildNavigationLock();
   const data = NUMBER_DATA[number];
   if (!data) notFound();
 
@@ -55,6 +57,7 @@ export default function NumberDetailContent({ language, number }: { language: st
 
   async function handleCorrect() {
     setCheckState("correct");
+    markCompleted();
     if (activeChild?.id) {
       await fetch("/api/progress", {
         method: "POST",

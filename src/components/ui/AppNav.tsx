@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
 import { useChild } from "@/hooks/useChild";
+import { useChildNavigationLock } from "@/components/navigation/ChildNavigationLock";
 import type { Profile, ClassLevel } from "@/types";
 
 interface AppNavProps {
@@ -46,6 +47,7 @@ export default function AppNav({ profile }: AppNavProps) {
   const router = useRouter();
   const supabase = createClient();
   const { activeChild } = useChild();
+  const { locked } = useChildNavigationLock();
   
   const [menuOpen, setMenuOpen] = useState(false);
   const [subjectsMenuOpen, setSubjectsMenuOpen] = useState(false);
@@ -158,7 +160,7 @@ export default function AppNav({ profile }: AppNavProps) {
 
           {/* Left — back + logo */}
           <div className="flex items-center gap-2">
-            {!isHome && (
+            {!isHome && !locked && (
               <button onClick={() => router.back()}
                 className="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 transition flex-shrink-0"
                 aria-label="Go back">
@@ -184,7 +186,7 @@ export default function AppNav({ profile }: AppNavProps) {
 
           {/* Right — subjects menu (Sprout 2/3) + child avatar + menu */}
           <div className="flex items-center gap-2">
-            {!isHome && (
+            {!isHome && !locked && (
               <Link href="/home"
                 className="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 transition"
                 aria-label="Home">
@@ -197,7 +199,7 @@ export default function AppNav({ profile }: AppNavProps) {
             )}
 
             {/* Subjects dropdown for Sprout 2/3 */}
-            {showSubjectsMenu && (
+            {showSubjectsMenu && !locked && (
               <div className="relative">
                 <button
                   onClick={() => setSubjectsMenuOpen(v => !v)}
@@ -257,7 +259,7 @@ export default function AppNav({ profile }: AppNavProps) {
               </div>
             )}
 
-            <button
+            {!locked && <button
               onClick={() => setMenuOpen(v => !v)}
               className="flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 rounded-xl px-2.5 py-1.5 transition"
               aria-label="Open menu"
@@ -279,7 +281,7 @@ export default function AppNav({ profile }: AppNavProps) {
                 className="text-amber-700">
                 <path d="M6 9l6 6 6-6" />
               </svg>
-            </button>
+            </button>}
           </div>
         </div>
       </nav>

@@ -16,6 +16,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { useChild } from "@/hooks/useChild";
+import { useChildNavigationLock } from "@/components/navigation/ChildNavigationLock";
 import TracingCanvas from "@/components/phonics/TracingCanvas";
 import Koko from "@/components/characters/Koko";
 import Certificate from "@/components/ui/Certificate";
@@ -258,6 +259,7 @@ export default function AssignmentPage({ params }: Props) {
   const router = useRouter();
   const supabase = createClient();
   const { activeChild } = useChild();
+  const { markCompleted } = useChildNavigationLock();
 
   const [assignment, setAssignment] = useState<Assignment | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -308,6 +310,8 @@ export default function AssignmentPage({ params }: Props) {
     }
 
     if (nextIndex >= assignment.content_keys.length) {
+      markCompleted();
+
       // All items done — mark assignment complete
       if (activeChild?.id) {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -7,6 +7,7 @@ import { useChild } from "@/hooks/useChild";
 import { useProgress } from "@/hooks/useProgress";
 import { useAccess } from "@/hooks/useAccess";
 import { useCertificates } from "@/hooks/useCertificates";
+import { useChildNavigationLock } from "@/components/navigation/ChildNavigationLock";
 import { isShardFree } from "@/lib/access";
 import { getAllStories } from "@/lib/content/stories";
 import Certificate from "@/components/ui/Certificate";
@@ -143,6 +144,7 @@ function StoryCard({ story, index }: { story: Story | Omit<Story, "pages">; inde
 }
 
 export default function StoryPage() {
+  const { markCompleted } = useChildNavigationLock();
   const { activeChild } = useChild();
   const { masteredLetters } = useProgress(activeChild?.id ?? null, "english");
   const { hasPaid, isStudent } = useAccess(activeChild);
@@ -157,6 +159,10 @@ export default function StoryPage() {
   const [selectedTab, setSelectedTab] = useState<"voice-shards" | "stories">("voice-shards");
 
   const allStories = getAllStories();
+
+  useEffect(() => {
+    if (completed) markCompleted();
+  }, [completed, markCompleted]);
 
   // Award story_hero certificate when story is completed
   useEffect(() => {
