@@ -1,9 +1,9 @@
 /**
  * Super admin access control.
- * Only akinwoleolaclinton@gmail.com can access /super-admin routes.
+ * Only amibykoko@gmail.com can access /super-admin routes.
  */
 
-const SUPER_ADMIN_EMAIL = 'akinwoleolaclinton@gmail.com'
+const SUPER_ADMIN_EMAIL = 'amibykoko@gmail.com'
 
 export function isSuperAdmin(email?: string | null): boolean {
   return email === SUPER_ADMIN_EMAIL
