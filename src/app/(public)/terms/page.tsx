@@ -222,15 +222,15 @@ export default function TermsPage() {
               </h2>
               <div className="space-y-1 text-sm">
                 <p>
-                  <strong>Akinwoleola Clinton</strong>
+                  <strong>Àmì by Kòkò</strong>
                 </p>
                 <p>
                   <strong>Email:</strong>{" "}
                   <a
-                    href="mailto:akinwoleolaclinton@gmail.com"
+                    href="mailto:amibykoko@gmail.com"
                     className="text-amber-600 hover:text-amber-700 underline"
                   >
-                    akinwoleolaclinton@gmail.com
+                    amibykoko@gmail.com
                   </a>
                 </p>
                 <p>
@@ -238,6 +238,9 @@ export default function TermsPage() {
                 </p>
                 <p>
                   <strong>Location:</strong> Lagos State, Nigeria
+                </p>
+                <p>
+                  <strong>Founded:</strong> May 27, 2026
                 </p>
               </div>
             </div>
@@ -270,7 +273,7 @@ export default function TermsPage() {
       <div className="mt-16 border-t border-amber-100 bg-amber-50 py-8">
         <div className="max-w-4xl mx-auto px-4 md:px-6 text-center text-sm text-stone-600">
           <p className="mb-3">
-            © 2026 Àmì by Kòkò. All rights reserved.
+            © 2026 Àmì by Kòkò. Founded May 27, 2026. All rights reserved.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <a
